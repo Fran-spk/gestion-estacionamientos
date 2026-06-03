@@ -1,9 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net.Sockets;
-using System.Text;
-using System.Threading.Tasks;
 using MODELO;
 
 namespace Modelo_Ids
@@ -12,27 +9,43 @@ namespace Modelo_Ids
     {
         public override void CalcularMonto(PagoDetalle pago)
         {
-            if (pago.Ticket is Ticket_Diario ticket)
-            {
-                if (ticket.Estadia is Estadia_Media_Hora)
-                {
-                    pago.Monto += ticket.TarifaEstacionamiento.PrecioMediaHora;
-                }
-                else if (ticket.Estadia is Estadia_Hora)
-                {
-                    pago.Monto += (Decimal)ticket.Horas * ticket.TarifaEstacionamiento.PrecioHora;
+            if (pago.Ticket is not Ticket_Diario ticket)
+                return;
 
-                    if (ticket.Minutos < 30 && ticket.Minutos > 0)
-                    {
-                        pago.Monto += ticket.TarifaEstacionamiento.PrecioMediaHora;
-                    }
-                    else if (ticket.Minutos >= 30)
-                    {
-                        pago.Monto += ticket.TarifaEstacionamiento.PrecioHora;
-                    }
-                }
+            if (ticket.Tarifas == null || !ticket.Tarifas.Any())
+                throw new InvalidOperationException("El ticket no tiene tarifas asignadas");
+
+            double totalMinutos = ticket.Horas * 60 + ticket.Minutos;
+
+            var tarifas = ticket.Tarifas
+                .OrderByDescending(t => t.TipoFraccion.Minutos)
+                .ToList();
+
+            decimal montoPorFracciones = 0;
+            double minutosRestantes = totalMinutos;
+
+            while (minutosRestantes > 0)
+            {
+                var tarifa = tarifas
+                    .FirstOrDefault(t => t.TipoFraccion.Minutos <= minutosRestantes)
+                    ?? tarifas.Last();
+
+                montoPorFracciones += tarifa.Precio;
+                minutosRestantes -= tarifa.TipoFraccion.Minutos;
             }
-            pago.Detalle = "Pago estadia por horas";
+
+            if (ticket.TopeDiario != null
+                && totalMinutos >= ticket.TopeDiario.MinutosMaximo
+                && montoPorFracciones > ticket.TopeDiario.Precio)
+            {
+                pago.Monto += ticket.TopeDiario.Precio;
+                pago.Detalle = "Pago estadía (tope diario aplicado)";
+            }
+            else
+            {
+                pago.Monto += montoPorFracciones;
+                pago.Detalle = "Pago estadía por fracciones";
+            }
         }
     }
 }

@@ -141,7 +141,8 @@ namespace Vista
         void GenerarPago(Ticket_Diario ticket)
         {
             var pago = PagoFactory.CrearPagoTicketDiario(ticket, cbmMetodo.SelectedItem as MetodoDePago);
-            TxtPrecio.Text = pago.Monto.ToString();
+            TxtPrecio.Text = pago.SubtotalEstacionamiento().ToString();
+            txtSubtotalServ.Text = pago.SubtotalServicios().ToString();
             TxtPrecioFinal.Text = pago.MontoTotal.ToString();
             txtdesc.Text = pago.MontoDescuento.ToString();
         }

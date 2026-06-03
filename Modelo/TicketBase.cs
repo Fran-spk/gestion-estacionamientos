@@ -20,8 +20,6 @@ namespace MODELO
         private int ticketbaseId;
         private DateTime fechahoraemision;
         private string patente;
-        private TarifaEstacionamiento tarifaEstacionamiento;
-        private int tarifaEstacionamientoId;
         private Estadia estadia;
         private Estado_Ticket estado;
         private int estadoId;
@@ -58,11 +56,6 @@ namespace MODELO
         }
 
 
-        public TarifaEstacionamiento TarifaEstacionamiento
-        {
-            get { return tarifaEstacionamiento; }
-            set { tarifaEstacionamiento = value; }
-        }
 
 
 

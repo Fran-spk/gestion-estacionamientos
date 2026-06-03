@@ -62,6 +62,8 @@
             label2 = new Label();
             TimerHora = new System.Windows.Forms.Timer(components);
             ticketBindingSource = new BindingSource(components);
+            txtTotServ = new TextBox();
+            label5 = new Label();
             panel1.SuspendLayout();
             panelHeader.SuspendLayout();
             groupBox1.SuspendLayout();
@@ -84,7 +86,7 @@
             panel1.Margin = new Padding(0);
             panel1.Name = "panel1";
             panel1.Padding = new Padding(20);
-            panel1.Size = new Size(1099, 750);
+            panel1.Size = new Size(1099, 808);
             panel1.TabIndex = 36;
             // 
             // panelHeader
@@ -116,7 +118,7 @@
             btnSalir.FlatStyle = FlatStyle.Flat;
             btnSalir.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Bold, GraphicsUnit.Point);
             btnSalir.ForeColor = Color.White;
-            btnSalir.Location = new Point(899, 680);
+            btnSalir.Location = new Point(899, 738);
             btnSalir.Margin = new Padding(4, 3, 4, 3);
             btnSalir.Name = "btnSalir";
             btnSalir.Size = new Size(180, 50);
@@ -139,13 +141,15 @@
             groupBox1.Margin = new Padding(4, 3, 4, 3);
             groupBox1.Name = "groupBox1";
             groupBox1.Padding = new Padding(20);
-            groupBox1.Size = new Size(1059, 550);
+            groupBox1.Size = new Size(1059, 622);
             groupBox1.TabIndex = 23;
             groupBox1.TabStop = false;
             groupBox1.Text = "Detalles del Plan";
             // 
             // panelDerecha
             // 
+            panelDerecha.Controls.Add(label5);
+            panelDerecha.Controls.Add(txtTotServ);
             panelDerecha.Controls.Add(groupBoxServicios);
             panelDerecha.Controls.Add(TxtPrecio);
             panelDerecha.Controls.Add(label6);
@@ -156,7 +160,7 @@
             panelDerecha.Dock = DockStyle.Right;
             panelDerecha.Location = new Point(486, 47);
             panelDerecha.Name = "panelDerecha";
-            panelDerecha.Size = new Size(553, 373);
+            panelDerecha.Size = new Size(553, 445);
             panelDerecha.TabIndex = 56;
             // 
             // groupBoxServicios
@@ -218,7 +222,7 @@
             txtdesc.BorderStyle = BorderStyle.FixedSingle;
             txtdesc.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
             txtdesc.ForeColor = Color.FromArgb(40, 167, 69);
-            txtdesc.Location = new Point(180, 270);
+            txtdesc.Location = new Point(189, 329);
             txtdesc.Margin = new Padding(4, 3, 4, 3);
             txtdesc.Name = "txtdesc";
             txtdesc.ReadOnly = true;
@@ -231,7 +235,7 @@
             label8.AutoSize = true;
             label8.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold, GraphicsUnit.Point);
             label8.ForeColor = Color.White;
-            label8.Location = new Point(20, 275);
+            label8.Location = new Point(29, 334);
             label8.Margin = new Padding(4, 0, 4, 0);
             label8.Name = "label8";
             label8.Size = new Size(143, 28);
@@ -244,7 +248,7 @@
             TxtPrecioFinal.BorderStyle = BorderStyle.FixedSingle;
             TxtPrecioFinal.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point);
             TxtPrecioFinal.ForeColor = Color.FromArgb(0, 204, 153);
-            TxtPrecioFinal.Location = new Point(180, 320);
+            TxtPrecioFinal.Location = new Point(189, 379);
             TxtPrecioFinal.Margin = new Padding(4, 3, 4, 3);
             TxtPrecioFinal.Name = "TxtPrecioFinal";
             TxtPrecioFinal.ReadOnly = true;
@@ -257,7 +261,7 @@
             label7.AutoSize = true;
             label7.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point);
             label7.ForeColor = Color.FromArgb(0, 204, 153);
-            label7.Location = new Point(20, 327);
+            label7.Location = new Point(29, 386);
             label7.Margin = new Padding(4, 0, 4, 0);
             label7.Name = "label7";
             label7.Size = new Size(133, 32);
@@ -279,7 +283,7 @@
             panelIzquierda.Dock = DockStyle.Left;
             panelIzquierda.Location = new Point(20, 47);
             panelIzquierda.Name = "panelIzquierda";
-            panelIzquierda.Size = new Size(460, 373);
+            panelIzquierda.Size = new Size(460, 445);
             panelIzquierda.TabIndex = 55;
             // 
             // chCobroDeServicios
@@ -412,7 +416,7 @@
             panelPago.Controls.Add(cbmMetodo);
             panelPago.Controls.Add(label1);
             panelPago.Dock = DockStyle.Bottom;
-            panelPago.Location = new Point(20, 420);
+            panelPago.Location = new Point(20, 492);
             panelPago.Name = "panelPago";
             panelPago.Padding = new Padding(0, 20, 0, 0);
             panelPago.Size = new Size(1019, 110);
@@ -464,7 +468,7 @@
             btnPago.FlatStyle = FlatStyle.Flat;
             btnPago.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Bold, GraphicsUnit.Point);
             btnPago.ForeColor = Color.White;
-            btnPago.Location = new Point(20, 680);
+            btnPago.Location = new Point(20, 738);
             btnPago.Margin = new Padding(4, 3, 4, 3);
             btnPago.Name = "btnPago";
             btnPago.Size = new Size(180, 50);
@@ -487,12 +491,38 @@
             // 
             TimerHora.Enabled = true;
             // 
+            // txtTotServ
+            // 
+            txtTotServ.BackColor = Color.FromArgb(45, 45, 48);
+            txtTotServ.BorderStyle = BorderStyle.FixedSingle;
+            txtTotServ.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            txtTotServ.ForeColor = Color.White;
+            txtTotServ.Location = new Point(300, 273);
+            txtTotServ.Margin = new Padding(4, 3, 4, 3);
+            txtTotServ.Name = "txtTotServ";
+            txtTotServ.ReadOnly = true;
+            txtTotServ.Size = new Size(240, 39);
+            txtTotServ.TabIndex = 49;
+            txtTotServ.TextAlign = HorizontalAlignment.Right;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold, GraphicsUnit.Point);
+            label5.ForeColor = Color.White;
+            label5.Location = new Point(20, 278);
+            label5.Margin = new Padding(4, 0, 4, 0);
+            label5.Name = "label5";
+            label5.Size = new Size(206, 28);
+            label5.TabIndex = 50;
+            label5.Text = "💵 Subtotal servicios";
+            // 
             // FormPagoPlanes
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(30, 30, 30);
-            ClientSize = new Size(1099, 750);
+            ClientSize = new Size(1099, 808);
             ControlBox = false;
             Controls.Add(panel1);
             Controls.Add(label2);
@@ -553,5 +583,7 @@
         private TextBox TxtFechaVencimiento;
         private Label label4;
         private CheckBox chCobroDeServicios;
+        private Label label5;
+        private TextBox txtTotServ;
     }
 }

@@ -13,12 +13,12 @@ namespace Vista
     public partial class formTarifa : Form
     {
         char Modo = 'A';
-        TarifaEstacionamiento Tarifa;
+        TarifaFraccion Tarifa;
         public formTarifa()
         {
             InitializeComponent();
             llenarComboTipos();
-            Tarifa = new TarifaEstacionamiento();
+            Tarifa = new TarifaFraccion();
         }
 
 
@@ -29,7 +29,7 @@ namespace Vista
             comboBox1.DataSource = ControladoraTiposVehiculo.Instancia.getAllTiposVehiculo();
         }
 
-        void LlenarTxt(TarifaEstacionamiento tarifa)
+        void LlenarTxt(TarifaFraccion tarifa)
         {
             if (tarifa != null)
             {
@@ -77,7 +77,7 @@ namespace Vista
                     precioMes: decimal.Parse(textMes.Text)
                 );
 
-                var msj = ControladoraTarifasEstacionamiento.Instancia.ActualizarTarifa(tarifa as TarifaEstacionamiento);
+                var msj = ControladoraTarifasEstacionamiento.Instancia.ActualizarTarifa(tarifa as TarifaFraccion);
 
                 MessageBox.Show(msj, "Atencion");
 

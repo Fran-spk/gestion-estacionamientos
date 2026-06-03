@@ -426,7 +426,7 @@ namespace Vista
             // 
             // tarifaBindingSource
             // 
-            tarifaBindingSource.DataSource = typeof(MODELO.TarifaEstacionamiento);
+            tarifaBindingSource.DataSource = typeof(MODELO.TarifaFraccion);
             // 
             // menuStrip1
             // 
@@ -521,7 +521,7 @@ namespace Vista
             backUpLbl.ForeColor = Color.White;
             backUpLbl.Name = "backUpLbl";
             backUpLbl.Size = new Size(312, 36);
-            backUpLbl.Text = "Back up";
+            backUpLbl.Text = "💾 Backup";
             // 
             // reestaurarToolStripMenuItem
             // 
@@ -538,7 +538,7 @@ namespace Vista
             generarBackUpToolStripMenuItem.ForeColor = Color.White;
             generarBackUpToolStripMenuItem.Name = "generarBackUpToolStripMenuItem";
             generarBackUpToolStripMenuItem.Size = new Size(270, 36);
-            generarBackUpToolStripMenuItem.Text = "Generar Back up";
+            generarBackUpToolStripMenuItem.Text = "Generar Backup";
             generarBackUpToolStripMenuItem.Click += generarBackUpToolStripMenuItem_Click;
             // 
             // editarToolStripMenuItem

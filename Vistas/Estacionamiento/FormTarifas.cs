@@ -70,7 +70,7 @@ namespace Vista
         {
             if (dataGridView1.CurrentRow != null)
             {
-                var Tarifa = (TarifaEstacionamiento)dataGridView1.CurrentRow.DataBoundItem;
+                var Tarifa = (TarifaFraccion)dataGridView1.CurrentRow.DataBoundItem;
                 var mensaje = ControladoraTarifasEstacionamiento.Instancia.EliminarTarifa(Tarifa);
                 MessageBox.Show(mensaje, "Atencion");
                 ActualizarGrilla();

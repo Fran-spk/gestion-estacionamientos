@@ -37,7 +37,7 @@ namespace MODELO.contexto
         public virtual DbSet<Ticket_Diario> Tickets { get; set; }
         public virtual DbSet<Cuota> Cuotas { get; set; }
         public virtual DbSet<TicketBase> Tickets_Base { get; set; }
-        public virtual DbSet<TarifaEstacionamiento> Tarifas_Estacionamiento { get; set; }
+        public virtual DbSet<TarifaFraccion> Tarifas_Estacionamiento { get; set; }
         public virtual DbSet<TarifaServicio> Tarifa_Servicios { get; set; }
         public virtual DbSet<ServicioVehiculo> ServiciosVehiculos { get; set; }
         public virtual DbSet<Plan> Planes { get; set; }

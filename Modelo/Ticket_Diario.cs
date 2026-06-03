@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -13,7 +14,12 @@ namespace MODELO
         private double minutos;
         private double horas;
         private List<ServicioConsumido> serviciosConsumidos = new List<ServicioConsumido>();
-        
+
+        //para calcular el pago en tiempo de ejecucion
+        [NotMapped]
+        public IEnumerable<TarifaFraccion> Tarifas { get; set; }
+        [NotMapped]
+        public TopeDiario TopeDiario { get; set; }
         public List<ServicioConsumido> ServiciosConsumidos
         {
             get { return serviciosConsumidos; }

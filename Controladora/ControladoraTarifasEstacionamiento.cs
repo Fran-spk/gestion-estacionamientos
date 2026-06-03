@@ -1,98 +1,169 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using MODELO;
 using MODELO.contexto;
+using Modelo_Ids;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Net.Sockets;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Controladora
 {
-    public class ControladoraTarifasEstacionamiento
+    public class ControladoraTarifas
     {
-        private static ControladoraTarifasEstacionamiento instancia;
-        public static ControladoraTarifasEstacionamiento Instancia
+        private static ControladoraTarifas instancia;
+        public static ControladoraTarifas Instancia
         {
             get
             {
                 if (instancia == null)
-                {
-                    instancia = new ControladoraTarifasEstacionamiento();
-                }
+                    instancia = new ControladoraTarifas();
                 return instancia;
             }
         }
-        private ControladoraTarifasEstacionamiento()
-        {
 
+        private ControladoraTarifas() { }
+
+        // ─────────────────────────────────────────
+        // VIGENTES POR TIPO DE VEHICULO
+        // ─────────────────────────────────────────
+
+        public ReadOnlyCollection<TarifaFraccion> GetTarifasFraccionVigentesByVehiculo(int tipoVehiculoId)
+        {
+            return Estacionamiento.Contexto.TarifasIndividuales
+                .Include(t => t.TipoFraccion)
+                .Include(t => t.TipoVehiculo)
+                .Where(t => t.TipoVehiculoId == tipoVehiculoId
+                         && t.FechaHoraActualizacion <= DateTime.Now)
+                .AsEnumerable()
+                .GroupBy(t => t.TipoFraccionId)
+                .Select(g => g.OrderByDescending(t => t.FechaHoraActualizacion).First())
+                .ToList()
+                .AsReadOnly();
         }
 
-        public ReadOnlyCollection<TarifaEstacionamiento> getAllTarifas()
+        public TopeDiario GetTopeVigenteByVehiculo(int tipoVehiculoId)
         {
-            return Estacionamiento.Contexto.Tarifas_Estacionamiento.Include(e => e.TipoVehiculo).ToList().AsReadOnly();
+            return Estacionamiento.Contexto.TopesDiarios
+                .Include(t => t.TipoVehiculo)
+                .Where(t => t.TipoVehiculoId == tipoVehiculoId
+                         && t.FechaHoraActualizacion <= DateTime.Now)
+                .OrderByDescending(t => t.FechaHoraActualizacion)
+                .FirstOrDefault();
         }
 
-
-        public ReadOnlyCollection<TarifaEstacionamiento> getAllTarifasActuales()
+        public TarifaMensual GgtTarifaMensualVigenteByVehiculo(int tipoVehiculoId)
         {
-            return Estacionamiento.Contexto.Tarifas_Estacionamiento.Include(e => e.TipoVehiculo).Where(x => x.Vigente).ToList().AsReadOnly();
+            return Estacionamiento.Contexto.TarifasMensuales
+                .Include(t => t.TipoVehiculo)
+                .Where(t => t.TipoVehiculoId == tipoVehiculoId
+                         && t.FechaHoraActualizacion <= DateTime.Now)
+                .OrderByDescending(t => t.FechaHoraActualizacion)
+                .FirstOrDefault();
         }
 
+        // ─────────────────────────────────────────
+        // HISTORICOS POR ENTIDAD
+        // ─────────────────────────────────────────
 
-        public string ActualizarTarifa(TarifaEstacionamiento tarifa)
+        public ReadOnlyCollection<TarifaFraccion> GgtHistoricoTarifasFracciones(int tipoVehiculoId)
         {
-            var TarifaEx = Estacionamiento.Contexto.Tarifas_Estacionamiento.FirstOrDefault(x => x.TarifaEstacionamientoId == tarifa.TarifaEstacionamientoId);
-            if (TarifaEx == null)
-            {
-                var Actual = Estacionamiento.Contexto.Tarifas_Estacionamiento.FirstOrDefault(x => x.TipoVehiculo == tarifa.TipoVehiculo && x.Vigente);
-                if (Actual != null)
-                {
-                    Actual.Vigente = false;
-                    Estacionamiento.Contexto.Tarifas_Estacionamiento.Update(Actual);
-                }
-                Estacionamiento.Contexto.Attach(tarifa.TipoVehiculo);
-                Estacionamiento.Contexto.Tarifas_Estacionamiento.Add(tarifa);
-                Estacionamiento.Contexto.SaveChanges();
-                return "Su tarifa fue Actualizada exitosamente";
-            }
-            else
-            {
-                return "No fue posible Actualizar su tarifa";
-            }
-
+            return Estacionamiento.Contexto.TarifasIndividuales
+                .Include(t => t.TipoFraccion)
+                .Include(t => t.TipoVehiculo)
+                .Where(t => t.TipoVehiculoId == tipoVehiculoId)
+                .OrderByDescending(t => t.FechaHoraActualizacion)
+                .ToList()
+                .AsReadOnly();
         }
 
-
-
-        public string EliminarTarifa(TarifaEstacionamiento tarifa)
+        public ReadOnlyCollection<TopeDiario> getHistoricoTopes(int tipoVehiculoId)
         {
-            var TarifaEx = Estacionamiento.Contexto.Tarifas_Estacionamiento.FirstOrDefault(x => x.TarifaEstacionamientoId == tarifa.TarifaEstacionamientoId);
-            if (TarifaEx != null)
+            return Estacionamiento.Contexto.TopesDiarios
+                .Include(t => t.TipoVehiculo)
+                .Where(t => t.TipoVehiculoId == tipoVehiculoId)
+                .OrderByDescending(t => t.FechaHoraActualizacion)
+                .ToList()
+                .AsReadOnly();
+        }
+
+        public ReadOnlyCollection<TarifaMensual> getHistoricoTarifasMensuales(int tipoVehiculoId)
+        {
+            return Estacionamiento.Contexto.TarifasMensuales
+                .Include(t => t.TipoVehiculo)
+                .Where(t => t.TipoVehiculoId == tipoVehiculoId)
+                .OrderByDescending(t => t.FechaHoraActualizacion)
+                .ToList()
+                .AsReadOnly();
+        }
+
+        // ─────────────────────────────────────────
+        // ACTUALIZACIONES
+        // ─────────────────────────────────────────
+
+        public string ActualizarTarifaFraccionByVehiculo(int tipoVehiculoId, int tipoFraccionId, decimal precio)
+        {
+            var nueva = new TarifaFraccion
             {
-                var Cuotas = ControladoraCuotas.Instancia.getAllCuotas().FirstOrDefault(x => x.TarifaId == tarifa.TarifaEstacionamientoId);
-                var Tickets = ControladoraTicketsDiarios.Instancia.getAllTickets().FirstOrDefault(x => x.TarifaId == tarifa.TarifaEstacionamientoId);
-                if (Tickets == null && Cuotas ==null)
-                {
-                    if (!tarifa.Vigente)
-                    {
-                        Estacionamiento.Contexto.Tarifas_Estacionamiento.Remove(tarifa);                       
-                        Estacionamiento.Contexto.SaveChanges();                       
-                    }
-                    else
-                    {
-                        return "No es posible eliminar tarifas actuales";
-                    }
-                    return "Su tarifa fue eliminada exitosamente";
-                }
-                else { return "No pudo ser eliminada, existen tickets asociados a esta tarifa"; }
-            }
-            else
+                TipoVehiculoId = tipoVehiculoId,
+                TipoFraccionId = tipoFraccionId,
+                Precio = precio,
+                FechaHoraActualizacion = DateTime.Now
+            };
+
+            Estacionamiento.Contexto.TarifasIndividuales.Add(nueva);
+            Estacionamiento.Contexto.SaveChanges();
+            return "Tarifa individual actualizada exitosamente";
+        }
+
+        public string ActualizarTopeByVehiculo(int tipoVehiculoId, decimal precio, int minutosParaAplicar)
+        {
+            var nuevo = new TopeDiario
             {
-                return "La tarifa seleccionada no fue encontrada";
-            }               
-        }      
+                TipoVehiculoId = tipoVehiculoId,
+                Precio = precio,
+                MinutosParaAplicar = minutosParaAplicar,
+                FechaHoraActualizacion = DateTime.Now
+            };
+
+            Estacionamiento.Contexto.TopesDiarios.Add(nuevo);
+            Estacionamiento.Contexto.SaveChanges();
+            return "Tope diario actualizado exitosamente";
+        }
+
+        public string ActualizarTarifaMensualByVehiculo(int tipoVehiculoId, decimal precio)
+        {
+            var nueva = new TarifaMensual
+            {
+                TipoVehiculoId = tipoVehiculoId,
+                Precio = precio,
+                FechaHoraActualizacion = DateTime.Now
+            };
+
+            Estacionamiento.Contexto.TarifasMensuales.Add(nueva);
+            Estacionamiento.Contexto.SaveChanges();
+            return "Tarifa mensual actualizada exitosamente";
+        }
+
+        //Para pagar ticket
+        // ControladoraTarifas
+        public IEnumerable<TarifaFraccion> GetTarifasParaTicket(DateTime fechaEntrada, int tipoVehiculoId)
+        {
+            return Estacionamiento.Contexto.TarifasFraccion
+                .Where(t => t.TipoVehiculoId == tipoVehiculoId
+                         && t.FechaHoraActualizacion <= fechaEntrada)
+                .AsEnumerable()
+                .GroupBy(t => t.TipoFraccionId)
+                .Select(g => g.OrderByDescending(t => t.FechaHoraActualizacion).First());
+        }
+
+        public TopeDiario GetTopeParaTicket(DateTime fechaEntrada, int tipoVehiculoId)
+        {
+            return Estacionamiento.Contexto.TopesDiarios
+                .Where(t => t.TipoVehiculoId == tipoVehiculoId
+                         && t.FechaHoraActualizacion <= fechaEntrada)
+                .OrderByDescending(t => t.FechaHoraActualizacion)
+                .FirstOrDefault();
+        }
     }
 }

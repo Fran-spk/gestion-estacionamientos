@@ -129,5 +129,19 @@ namespace MODELO
             fechahorapago = DateTime.Now;
         }
 
+        public decimal SubtotalEstacionamiento()
+        {
+            return detalles
+                .Where(d => d.Ticket != null)
+                .Sum(d => d.Monto);
+        }
+
+        public decimal SubtotalServicios()
+        {
+            return detalles
+                .Where(d => d.ServicioConsumido != null)
+                .Sum(d => d.Monto);
+        }
+
     }
 }

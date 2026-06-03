@@ -69,9 +69,9 @@
             ChboxEstado.Location = new Point(20, 230);
             ChboxEstado.Margin = new Padding(4, 3, 4, 3);
             ChboxEstado.Name = "ChboxEstado";
-            ChboxEstado.Size = new Size(173, 32);
+            ChboxEstado.Size = new Size(195, 32);
             ChboxEstado.TabIndex = 45;
-            ChboxEstado.Text = "Vehículo Activo";
+            ChboxEstado.Text = "Estado de servicio";
             ChboxEstado.UseVisualStyleBackColor = true;
             // 
             // label1

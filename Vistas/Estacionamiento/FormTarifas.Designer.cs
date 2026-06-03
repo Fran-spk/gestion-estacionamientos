@@ -295,7 +295,7 @@
             // 
             // tarifaBindingSource
             // 
-            tarifaBindingSource.DataSource = typeof(MODELO.TarifaEstacionamiento);
+            tarifaBindingSource.DataSource = typeof(MODELO.TarifaFraccion);
             // 
             // PrecioMediaHora
             // 

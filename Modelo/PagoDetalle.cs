@@ -48,9 +48,6 @@ namespace Modelo_Ids
 
                 if (Ticket is Ticket_Diario ticket)
                 {
-                    if (ticket.Estadia is Estadia_Dia)
-                        return new CalculadorPagoDia();
-
                     return new CalculadorPagoHoras();
                 }
                 throw new InvalidOperationException("Tipo de ticket no válido");

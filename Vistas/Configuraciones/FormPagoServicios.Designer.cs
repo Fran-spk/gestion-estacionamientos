@@ -74,7 +74,7 @@
             panel1.Margin = new Padding(0);
             panel1.Name = "panel1";
             panel1.Padding = new Padding(20);
-            panel1.Size = new Size(1099, 750);
+            panel1.Size = new Size(1099, 826);
             panel1.TabIndex = 36;
             // 
             // panelHeader
@@ -106,7 +106,7 @@
             btnSalir.FlatStyle = FlatStyle.Flat;
             btnSalir.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Bold, GraphicsUnit.Point);
             btnSalir.ForeColor = Color.White;
-            btnSalir.Location = new Point(899, 680);
+            btnSalir.Location = new Point(899, 756);
             btnSalir.Margin = new Padding(4, 3, 4, 3);
             btnSalir.Name = "btnSalir";
             btnSalir.Size = new Size(180, 50);
@@ -129,7 +129,7 @@
             groupBox1.Margin = new Padding(4, 3, 4, 3);
             groupBox1.Name = "groupBox1";
             groupBox1.Padding = new Padding(20);
-            groupBox1.Size = new Size(1059, 550);
+            groupBox1.Size = new Size(1059, 626);
             groupBox1.TabIndex = 23;
             groupBox1.TabStop = false;
             groupBox1.Text = "Detalles del Plan";
@@ -139,22 +139,23 @@
             panelDerecha.Controls.Add(groupBoxServicios);
             panelDerecha.Controls.Add(TxtPrecioFinal);
             panelDerecha.Controls.Add(label7);
-            panelDerecha.Dock = DockStyle.Right;
-            panelDerecha.Location = new Point(486, 47);
+            panelDerecha.Dock = DockStyle.Fill;
+            panelDerecha.Location = new Point(20, 167);
             panelDerecha.Name = "panelDerecha";
-            panelDerecha.Size = new Size(553, 373);
+            panelDerecha.Size = new Size(1019, 329);
             panelDerecha.TabIndex = 56;
             // 
             // groupBoxServicios
             // 
             groupBoxServicios.Controls.Add(flowLayoutServicios);
+            groupBoxServicios.Dock = DockStyle.Left;
             groupBoxServicios.FlatStyle = FlatStyle.Flat;
             groupBoxServicios.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point);
             groupBoxServicios.ForeColor = Color.FromArgb(0, 122, 204);
-            groupBoxServicios.Location = new Point(20, 3);
+            groupBoxServicios.Location = new Point(0, 0);
             groupBoxServicios.Name = "groupBoxServicios";
             groupBoxServicios.Padding = new Padding(10, 5, 10, 10);
-            groupBoxServicios.Size = new Size(530, 311);
+            groupBoxServicios.Size = new Size(1016, 329);
             groupBoxServicios.TabIndex = 48;
             groupBoxServicios.TabStop = false;
             groupBoxServicios.Text = "🔧 Servicios a liquidar";
@@ -168,7 +169,7 @@
             flowLayoutServicios.Location = new Point(10, 29);
             flowLayoutServicios.Name = "flowLayoutServicios";
             flowLayoutServicios.Padding = new Padding(5);
-            flowLayoutServicios.Size = new Size(510, 272);
+            flowLayoutServicios.Size = new Size(996, 290);
             flowLayoutServicios.TabIndex = 0;
             flowLayoutServicios.WrapContents = false;
             // 
@@ -204,10 +205,10 @@
             panelIzquierda.Controls.Add(label9);
             panelIzquierda.Controls.Add(txtTipo);
             panelIzquierda.Controls.Add(label10);
-            panelIzquierda.Dock = DockStyle.Left;
+            panelIzquierda.Dock = DockStyle.Top;
             panelIzquierda.Location = new Point(20, 47);
             panelIzquierda.Name = "panelIzquierda";
-            panelIzquierda.Size = new Size(460, 373);
+            panelIzquierda.Size = new Size(1019, 120);
             panelIzquierda.TabIndex = 55;
             // 
             // lbPatente
@@ -265,7 +266,7 @@
             panelPago.Controls.Add(cbmMetodo);
             panelPago.Controls.Add(label1);
             panelPago.Dock = DockStyle.Bottom;
-            panelPago.Location = new Point(20, 420);
+            panelPago.Location = new Point(20, 496);
             panelPago.Name = "panelPago";
             panelPago.Padding = new Padding(0, 20, 0, 0);
             panelPago.Size = new Size(1019, 110);
@@ -317,7 +318,7 @@
             btnPago.FlatStyle = FlatStyle.Flat;
             btnPago.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Bold, GraphicsUnit.Point);
             btnPago.ForeColor = Color.White;
-            btnPago.Location = new Point(20, 680);
+            btnPago.Location = new Point(20, 756);
             btnPago.Margin = new Padding(4, 3, 4, 3);
             btnPago.Name = "btnPago";
             btnPago.Size = new Size(180, 50);
@@ -345,7 +346,7 @@
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(30, 30, 30);
-            ClientSize = new Size(1099, 750);
+            ClientSize = new Size(1099, 826);
             ControlBox = false;
             Controls.Add(panel1);
             Controls.Add(label2);

@@ -395,7 +395,7 @@
             // 
             // tarifaBindingSource
             // 
-            tarifaBindingSource.DataSource = typeof(MODELO.TarifaEstacionamiento);
+            tarifaBindingSource.DataSource = typeof(MODELO.TarifaFraccion);
             // 
             // ticketsBindingSource
             // 
@@ -426,7 +426,7 @@
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ((System.ComponentModel.ISupportInitialize)tarifaServicioBindingSource).EndInit();
             ((System.ComponentModel.ISupportInitialize)tarifaBindingSource).EndInit();
-            ((System.ComponentModel.ISupportInitialize)ticketsBindingSource).EndInit();
+         
             ResumeLayout(false);
         }
 

@@ -103,10 +103,12 @@ namespace Controladora
 
             if (estadoPagado == null)
                 return false;
-            // 2. Cambiar estado a Pagado
+
             var estadoAnterior = ticket.Estado;
             ticket.Estado = estadoPagado;
+            ticket.FechaHoraSalida = fechaHoraSalida;
 
+            Estacionamiento.Contexto.Tickets.Update(ticket);
             // Auditar: cambio de estado
             var auditoriaEstado = AuditoriaTicket.RegistrarModificacion(
                 idTicket: ticket.TicketBaseId,

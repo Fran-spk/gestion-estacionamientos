@@ -117,7 +117,8 @@ namespace Vista.Configuraciones
                 ? PagoFactory.CrearPagoCuotaConServicios(_cuota, (List<ServicioConsumido>)servicios, cbmMetodo.SelectedItem as MetodoDePago)
                 : PagoFactory.CrearPagoCuota(_cuota, cbmMetodo.SelectedItem as MetodoDePago);
 
-            TxtPrecio.Text = _pagoPreview.Monto.ToString();
+            TxtPrecio.Text = _pagoPreview.SubtotalEstacionamiento().ToString();
+            txtTotServ.Text = _pagoPreview.SubtotalServicios().ToString();
             txtdesc.Text = _pagoPreview.MontoDescuento.ToString();
             TxtPrecioFinal.Text = _pagoPreview.MontoTotal.ToString();
         }

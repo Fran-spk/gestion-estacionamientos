@@ -60,8 +60,8 @@ namespace Vista.Configuraciones
 
                 Panel panelServicio = new Panel
                 {
-                    Width = 350,
-                    Height = 25,
+                    Width = 650,
+                    Height = 35,
                     Margin = new Padding(1),
                     BackColor = Color.FromArgb(45, 45, 48)
                 };
@@ -86,10 +86,20 @@ namespace Vista.Configuraciones
                     ForeColor = Color.FromArgb(76, 175, 80),
                     Font = new Font("Segoe UI", 8F, FontStyle.Bold),
                     AutoSize = true,
-                    Location = new Point(lblNombre.Right + 8, 2)
+                    Location = new Point(lblNombre.Right + 5)
+                };
+
+                Label lblFecha = new Label
+                {
+                    Text = $" - {tarifa.FechaHoraActualizacion}",
+                    ForeColor = Color.White,
+                    Font = new Font("Segoe UI", 8F, FontStyle.Regular),
+                    AutoSize = true,
+                    Location = new Point(lblPrecio.Right + 2)
                 };
 
                 panelServicio.Controls.Add(lblPrecio);
+                panelServicio.Controls.Add(lblFecha);
                 flowLayoutServicios.Controls.Add(panelServicio);
             }
         }

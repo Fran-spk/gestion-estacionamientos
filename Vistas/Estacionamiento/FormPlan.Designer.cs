@@ -54,13 +54,13 @@
             groupBoxEspacios = new GroupBox();
             LabelNoLugar = new Label();
             dataGridView1 = new DataGridView();
-            btnaceptar = new Button();
-            btncancelar = new Button();
-            espacioBindingSource = new BindingSource(components);
             nombreEspacioDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
             capacidadDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
             ocupacionDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
             disponibilidadDataGridViewCheckBoxColumn = new DataGridViewCheckBoxColumn();
+            espacioBindingSource = new BindingSource(components);
+            btnaceptar = new Button();
+            btncancelar = new Button();
             panelHeader.SuspendLayout();
             groupBoxCliente.SuspendLayout();
             groupBoxPlan.SuspendLayout();
@@ -243,6 +243,7 @@
             // 
             txtPatente.BackColor = Color.FromArgb(45, 45, 48);
             txtPatente.BorderStyle = BorderStyle.FixedSingle;
+            txtPatente.CharacterCasing = CharacterCasing.Upper;
             txtPatente.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
             txtPatente.ForeColor = Color.White;
             txtPatente.Location = new Point(20, 165);
@@ -293,7 +294,7 @@
             label10.AutoSize = true;
             label10.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold, GraphicsUnit.Point);
             label10.ForeColor = Color.White;
-            label10.Location = new Point(799, 502);
+            label10.Location = new Point(808, 502);
             label10.Name = "label10";
             label10.Size = new Size(119, 28);
             label10.TabIndex = 7;
@@ -383,42 +384,6 @@
             dataGridView1.Size = new Size(450, 300);
             dataGridView1.TabIndex = 0;
             // 
-            // btnaceptar
-            // 
-            btnaceptar.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnaceptar.BackColor = Color.FromArgb(40, 167, 69);
-            btnaceptar.FlatAppearance.BorderSize = 0;
-            btnaceptar.FlatStyle = FlatStyle.Flat;
-            btnaceptar.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Bold, GraphicsUnit.Point);
-            btnaceptar.ForeColor = Color.White;
-            btnaceptar.Location = new Point(30, 480);
-            btnaceptar.Name = "btnaceptar";
-            btnaceptar.Size = new Size(180, 50);
-            btnaceptar.TabIndex = 4;
-            btnaceptar.Text = "✓ Aceptar";
-            btnaceptar.UseVisualStyleBackColor = false;
-            btnaceptar.Click += btnaceptar_Click;
-            // 
-            // btncancelar
-            // 
-            btncancelar.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btncancelar.BackColor = Color.FromArgb(220, 53, 69);
-            btncancelar.FlatAppearance.BorderSize = 0;
-            btncancelar.FlatStyle = FlatStyle.Flat;
-            btncancelar.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Bold, GraphicsUnit.Point);
-            btncancelar.ForeColor = Color.White;
-            btncancelar.Location = new Point(1140, 480);
-            btncancelar.Name = "btncancelar";
-            btncancelar.Size = new Size(180, 50);
-            btncancelar.TabIndex = 5;
-            btncancelar.Text = "✖ Cancelar";
-            btncancelar.UseVisualStyleBackColor = false;
-            btncancelar.Click += btncancelar_Click;
-            // 
-            // espacioBindingSource
-            // 
-            espacioBindingSource.DataSource = typeof(MODELO.Espacio);
-            // 
             // nombreEspacioDataGridViewTextBoxColumn
             // 
             nombreEspacioDataGridViewTextBoxColumn.DataPropertyName = "NombreEspacio";
@@ -450,6 +415,42 @@
             disponibilidadDataGridViewCheckBoxColumn.MinimumWidth = 8;
             disponibilidadDataGridViewCheckBoxColumn.Name = "disponibilidadDataGridViewCheckBoxColumn";
             disponibilidadDataGridViewCheckBoxColumn.ReadOnly = true;
+            // 
+            // espacioBindingSource
+            // 
+            espacioBindingSource.DataSource = typeof(MODELO.Espacio);
+            // 
+            // btnaceptar
+            // 
+            btnaceptar.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnaceptar.BackColor = Color.FromArgb(40, 167, 69);
+            btnaceptar.FlatAppearance.BorderSize = 0;
+            btnaceptar.FlatStyle = FlatStyle.Flat;
+            btnaceptar.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Bold, GraphicsUnit.Point);
+            btnaceptar.ForeColor = Color.White;
+            btnaceptar.Location = new Point(30, 480);
+            btnaceptar.Name = "btnaceptar";
+            btnaceptar.Size = new Size(180, 50);
+            btnaceptar.TabIndex = 4;
+            btnaceptar.Text = "✓ Aceptar";
+            btnaceptar.UseVisualStyleBackColor = false;
+            btnaceptar.Click += btnaceptar_Click;
+            // 
+            // btncancelar
+            // 
+            btncancelar.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btncancelar.BackColor = Color.FromArgb(220, 53, 69);
+            btncancelar.FlatAppearance.BorderSize = 0;
+            btncancelar.FlatStyle = FlatStyle.Flat;
+            btncancelar.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Bold, GraphicsUnit.Point);
+            btncancelar.ForeColor = Color.White;
+            btncancelar.Location = new Point(1140, 480);
+            btncancelar.Name = "btncancelar";
+            btncancelar.Size = new Size(180, 50);
+            btncancelar.TabIndex = 5;
+            btncancelar.Text = "✖ Cancelar";
+            btncancelar.UseVisualStyleBackColor = false;
+            btncancelar.Click += btncancelar_Click;
             // 
             // FormPlan
             // 

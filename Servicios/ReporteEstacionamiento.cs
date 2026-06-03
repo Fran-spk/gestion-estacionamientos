@@ -202,7 +202,7 @@ namespace Servicios
 
                 if (detalleTicket == null) continue; // pago solo de servicios, no va en movimientos de entrada/salida
 
-                string tipo = detalleTicket.Ticket is Cuota ? "Cobro ticket mensual" : "Salida";
+                string tipo = detalleTicket.Ticket is Cuota ? "Cobro cuota mensual" : "Salida";
 
                 // Monto de estacionamiento: suma de detalles con ticket
                 decimal montoEstacionamiento = pago.Detalles
@@ -304,10 +304,10 @@ namespace Servicios
                 .OrderByDescending(s => s.FechaHoraAsignado)
                 .ToList();
 
-            var tabla = new PdfPTable(2) { WidthPercentage = 100 };
-            tabla.SetWidths(new float[] { 5f, 3f });
+            var tabla = new PdfPTable(3) { WidthPercentage = 100 };
+            tabla.SetWidths(new float[] { 5f,5f, 3f });
 
-            string[] headers = { "Servicio Anulado", "Fecha / Hora" };
+            string[] headers = { "Servicio Anulado","Patente de vehiculo", "Fecha / Hora" };
             foreach (var h in headers) tabla.AddCell(HeaderCell(h));
 
             if (!anulados.Any())
@@ -324,6 +324,8 @@ namespace Servicios
                 var fAnulado = FontFactory.GetFont(FontFactory.HELVETICA, 9, new BaseColor(192, 57, 43));
 
                 tabla.AddCell(DataCellCustom(new Paragraph(s.TarifaServicio.ServicioVehiculo.Servicio.Descripcion, fAnulado), bg, Element.ALIGN_LEFT));
+                string patente = s.Plan?.Patente ?? s.TicketDiario?.Patente ?? "Sin patente";
+                tabla.AddCell(DataCellCustom(new Paragraph(patente, fAnulado), bg, Element.ALIGN_LEFT));
                 tabla.AddCell(DataCell(s.FechaHoraAsignado.ToString("dd/MM/yyyy HH:mm"), bg));
             }
 
@@ -359,8 +361,6 @@ namespace Servicios
 
         private void GraficoServiciosMasUtilizados(List<TicketBase> tickets, string rutaImagen)
         {
-            // Ahora los servicios vienen por parámetro desde pagos, 
-            // pero el método recibe tickets así que lo mantenemos consistente
             var servicios = tickets
                 .OfType<Ticket_Diario>()
                 .SelectMany(t => t.ServiciosConsumidos)

@@ -29,7 +29,7 @@ namespace Modelo_Ids
                 };
             }
 
-            return new TarifaEstacionamiento
+            return new TarifaFraccion
             {
                 TipoVehiculo = tipoVehiculo,
                 PrecioMediaHora = precioMediaHora ?? 0,
